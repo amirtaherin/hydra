@@ -1,6 +1,7 @@
 # Hydra — Phase-Aware Workload Characterization of LLM Inference on Edge SoCs
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21844843.svg)](https://doi.org/10.5281/zenodo.21844843)
+[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-hydra--edge--llm--inference-yellow)](https://huggingface.co/datasets/amirtaherin/hydra-edge-llm-inference)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Paper](https://img.shields.io/badge/paper-IISWC%202026-8A2BE2)](https://iiswc.org/iiswc2026/)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Edge--AI-orange)
@@ -78,6 +79,17 @@ including the on-device measurement spot-check (`scripts/ae_quick.sh`).
 | Main sweep | 190 configurations = 3 platforms × 2 backends × 5 formats × 13 models (− 5 Xavier F16 load failures) × 541 IFEval prompts |
 | Sensitivity | S1 input-length sweep (RULER, 1k/3k/5k) and S2 output-length sweep (1k/3k/5k) on Orin + Thor |
 | Phases | every telemetry signal aggregated over prompt / prefill / decode windows |
+
+The full corpus is also published as a **Hugging Face dataset** — released at
+the invitation of the HF open-source team and linked from the paper's page
+([hf.co/papers/2608.25053](https://huggingface.co/papers/2608.25053)):
+Parquet with a single `train` split, `platform`/`backend`/`model`/`precision`/`suite`
+partition columns, and a dataset card documenting the schema and methodology:
+
+```python
+from datasets import load_dataset
+ds = load_dataset("amirtaherin/hydra-edge-llm-inference")
+```
 
 ## ⚡ Measure your own workloads (Jetson)
 
@@ -180,8 +192,23 @@ expected_results/             committed reference figures/tables for verificatio
 
 ## 📖 Citation
 
-Accepted at **IISWC 2026**. BibTeX will be added with the camera-ready;
-until then, please cite the paper title above and this repository.
+Published at **IISWC 2026** (pp. 471–485) — recipient of an
+**IISWC 2026 Distinguished Artifact Award**.
+
+```bibtex
+@inproceedings{taherin2026hydra,
+  author    = {Taherin, Amir and Taghipour Anvari, Sana and Amante, Charles and
+               Chen, Yixiao and Noroian, Ruben and Feric, Zlatan and
+               Bohm Agostini, Nicolas and Zhao, Pu and Cano, Jos{\'e} and
+               Ren, Bin and Wang, Yanzhi and Kaeli, David},
+  title     = {Hydra: Phase-Aware Workload Characterization of {LLM} Inference
+               across Edge {SoC} Generations, Backends, and Quantization Levels},
+  booktitle = {2026 IEEE International Symposium on Workload Characterization (IISWC)},
+  year      = {2026},
+  pages     = {471--485},
+  doi       = {10.1109/IISWC71020.2026.00048}
+}
+```
 
 ## 🤝 Contributing
 
